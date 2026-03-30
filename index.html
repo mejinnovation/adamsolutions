@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Adam Solutions – Retail & Logistics Excellence</title>
+<meta name="description" content="Adam Solutions delivers premium retail support, store relocation, logistics projects, and staff training across Belgium. Your brand is our responsibility."/>
+<meta name="keywords" content="retail support, night filling, merchandising, store relocation, logistics, warehouse, order picking, Belgium"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --ink-mid: #1c1c2a;
+    --ink-soft: #3a3a52;
+    --muted: #8888a8;
+    --border: #e8e8f0;
+    --surface: #f7f7fb;
+    --white: #ffffff;
+    --accent: #e8520a;
+    --accent-light: #ff6b1a;
+    --accent-dim: rgba(232,82,10,0.1);
+    --gold: #c9a96e;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 24px rgba(10,10,15,0.08);
+    --shadow-lg: 0 20px 60px rgba(10,10,15,0.14);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--surface); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 99px; }
+
+  /* ── SELECTION ── */
+  ::selection { background: var(--accent); color: white; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 20px 0;
+    transition: all 0.4s var(--ease-out);
+  }
+  nav.scrolled {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    padding: 14px 0;
+    box-shadow: 0 1px 0 var(--border), var(--shadow);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 1.35rem;
+    color: var(--ink); text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex; align-items: center; gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 500;
+    color: var(--ink-soft); text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -2px; left: 0;
+    width: 0; height: 1.5px; background: var(--accent);
+    transition: width 0.3s var(--ease-out);
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: white;
+    font-family: var(--font-display);
+    font-size: 0.875rem; font-weight: 600;
+    padding: 11px 22px; border-radius: 99px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.25s var(--ease-out);
+    white-space: nowrap;
+  }
+  .nav-cta:hover {
+    background: var(--accent-light);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(232,82,10,0.35);
+  }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--ink); border-radius: 2px;
+    transition: all 0.3s var(--ease-out);
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(24px);
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 32px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.4s var(--ease-out);
+  }
+  .mobile-menu.open { opacity: 1; pointer-events: all; }
+  .mobile-menu a {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 700;
+    color: var(--ink); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    overflow: hidden;
+  }
+  .hero-bg-gradient {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 60% 50%, #1e1830 0%, #0a0a0f 60%);
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.5;
+    animation: orbFloat 12s ease-in-out infinite;
+  }
+  .hero-orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(232,82,10,0.6) 0%, transparent 70%);
+    top: -100px; right: 5%;
+    animation-delay: 0s;
+  }
+  .hero-orb-2 {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(100,80,200,0.3) 0%, transparent 70%);
+    bottom: 0; left: 10%;
+    animation-delay: -4s;
+  }
+  .hero-orb-3 {
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(201,169,110,0.3) 0%, transparent 70%);
+    top: 40%; left: 40%;
+    animation-delay: -8s;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 80% at center, black 0%, transparent 100%);
+  }
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -20px) scale(1.05); }
+    66% { transform: translate(-20px, 30px) scale(0.95); }
+  }
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto;
+    padding: 140px 32px 80px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 6px 14px; border-radius: 99px;
+    font-size: 0.8rem; font-weight: 500; color: var(--gold);
+    letter-spacing: 0.05em; text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.8s var(--ease-out) 0.2s forwards;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: white;
+    opacity: 0; animation: fadeUp 0.9s var(--ease-out) 0.4s forwards;
+  }
+  .hero-title .accent { color: var(--accent); }
+  .hero-title .underline-word { position: relative; display: inline-block; }
+  .hero-title .underline-word::after {
+    content: ''; position: absolute; bottom: 4px; left: 0; right: 0;
+    height: 3px; background: var(--gold); border-radius: 2px;
+    transform: scaleX(0); transform-origin: left;
+    animation: scaleIn 0.6s var(--ease-out) 1.2s forwards;
+  }
+  @keyframes scaleIn { to { transform: scaleX(1); } }
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 1.1rem; font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.75;
+    max-width: 480px;
+    opacity: 0; animation: fadeUp 0.9s var(--ease-out) 0.6s forwards;
+  }
+  .hero-actions {
+    margin-top: 40px;
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.9s var(--ease-out) 0.8s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: white;
+    font-family: var(--font-display);
+    font-size: 0.925rem; font-weight: 600;
+    padding: 15px 28px; border-radius: 99px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(232,82,10,0.45);
+    background: var(--accent-light);
+  }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; color: rgba(255,255,255,0.7);
+    font-family: var(--font-display);
+    font-size: 0.925rem; font-weight: 500;
+    padding: 15px 24px; border-radius: 99px;
+    text-decoration: none; border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+  }
+  .btn-ghost:hover {
+    border-color: rgba(255,255,255,0.5);
+    color: white;
+    background: rgba(255,255,255,0.06);
+    transform: translateY(-2px);
+  }
+  .hero-stats {
+    margin-top: 56px;
+    display: flex; gap: 40px;
+    opacity: 0; animation: fadeUp 0.9s var(--ease-out) 1s forwards;
+  }
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 800; color: white;
+    letter-spacing: -0.04em;
+  }
+  .hero-stat-num span { color: var(--accent); }
+  .hero-stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+  .hero-right {
+    position: relative;
+    opacity: 0; animation: fadeIn 1.2s var(--ease-out) 0.6s forwards;
+  }
+  .hero-cards-stack {
+    position: relative; height: 420px;
+  }
+  .hero-card {
+    position: absolute;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    backdrop-filter: blur(12px);
+    padding: 24px;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .hero-card-main {
+    width: 340px; top: 40px; right: 0;
+    background: rgba(255,255,255,0.08);
+    animation: cardFloat 6s ease-in-out infinite;
+  }
+  .hero-card-sm1 {
+    width: 200px; top: 20px; left: -20px;
+    animation: cardFloat 8s ease-in-out infinite reverse;
+    animation-delay: -2s;
+  }
+  .hero-card-sm2 {
+    width: 220px; bottom: 20px; left: 20px;
+    animation: cardFloat 7s ease-in-out infinite;
+    animation-delay: -4s;
+  }
+  @keyframes cardFloat {
+    0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)}
+  }
+  .hero-card-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--accent-dim); border: 1px solid rgba(232,82,10,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 16px;
+  }
+  .hero-card-title {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; color: white;
+    margin-bottom: 6px;
+  }
+  .hero-card-text {
+    font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 1.5;
+  }
+  .hero-card-metric {
+    margin-top: 16px;
+    display: flex; align-items: baseline; gap: 6px;
+  }
+  .hero-card-metric-num {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 800; color: var(--accent);
+  }
+  .hero-card-metric-label {
+    font-size: 0.8rem; color: rgba(255,255,255,0.4);
+  }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  /* ── LOGOS STRIP ── */
+  .logos-strip {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 0; overflow: hidden;
+  }
+  .logos-track {
+    display: flex; gap: 64px; align-items: center;
+    animation: marquee 28s linear infinite;
+    width: max-content;
+  }
+  .logo-item {
+    font-family: var(--font-display);
+    font-size: 0.875rem; font-weight: 700;
+    color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0.5;
+  }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ── SECTIONS GENERAL ── */
+  section { position: relative; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .section-pad { padding: 120px 0; }
+  .section-pad-sm { padding: 80px 0; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .eyebrow::before {
+    content: ''; display: block; width: 24px; height: 2px;
+    background: var(--accent); border-radius: 2px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800; line-height: 1.1;
+    letter-spacing: -0.03em; color: var(--ink);
+  }
+  .section-title.light { color: white; }
+  .section-sub {
+    font-size: 1.05rem; color: var(--muted);
+    line-height: 1.75; max-width: 540px;
+    margin-top: 16px;
+  }
+  .section-sub.light { color: rgba(255,255,255,0.5); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-wrap {
+    border-radius: 24px; overflow: hidden;
+    aspect-ratio: 4/5;
+    background: linear-gradient(135deg, var(--ink-mid) 0%, #2d2050 100%);
+    position: relative;
+  }
+  .about-img-inner {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 32px;
+    background: linear-gradient(to top, rgba(10,10,15,0.8) 0%, transparent 50%);
+  }
+  .about-img-stat {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .about-stat-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px; padding: 16px;
+    backdrop-filter: blur(10px);
+  }
+  .about-stat-num {
+    font-family: var(--font-display);
+    font-size: 1.6rem; font-weight: 800; color: white;
+    letter-spacing: -0.04em;
+  }
+  .about-stat-num em { color: var(--accent); font-style: normal; }
+  .about-stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.45); margin-top: 4px; }
+  .about-accent-block {
+    position: absolute; top: -20px; right: -20px;
+    width: 120px; height: 120px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(232,82,10,0.2);
+    border-radius: 50%; z-index: -1;
+  }
+  .about-accent-block2 {
+    position: absolute; bottom: -30px; left: -30px;
+    width: 180px; height: 180px;
+    background: rgba(100,80,200,0.06);
+    border-radius: 50%; z-index: -1;
+  }
+  .about-values { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+  .about-value {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    transition: all 0.3s var(--ease-out);
+  }
+  .about-value:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+    transform: translateX(6px);
+  }
+  .about-value-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--accent-dim); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+    transition: all 0.3s;
+  }
+  .about-value:hover .about-value-icon {
+    background: var(--accent); color: white; transform: scale(1.1);
+  }
+  .about-value-title {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 4px;
+  }
+  .about-value-text { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--ink); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 2px; margin-top: 64px;
+    border-radius: 24px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .service-card {
+    background: rgba(255,255,255,0.03);
+    padding: 48px 40px;
+    position: relative; overflow: hidden;
+    transition: all 0.4s var(--ease-out);
+    border: 1px solid transparent;
+    cursor: default;
+  }
+  .service-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(232,82,10,0.08) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .service-card:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(232,82,10,0.3);
+    transform: translateY(-2px);
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-number {
+    position: absolute; top: 24px; right: 32px;
+    font-family: var(--font-display);
+    font-size: 4rem; font-weight: 800;
+    color: rgba(255,255,255,0.04); line-height: 1;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-number { color: rgba(232,82,10,0.15); }
+  .service-icon {
+    width: 56px; height: 56px; border-radius: 16px;
+    background: rgba(232,82,10,0.12);
+    border: 1px solid rgba(232,82,10,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 24px;
+    transition: all 0.3s var(--ease-out);
+  }
+  .service-card:hover .service-icon {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.1) rotate(-5deg);
+  }
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem; font-weight: 700; color: white;
+    margin-bottom: 12px; letter-spacing: -0.02em;
+  }
+  .service-text { font-size: 0.9rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+  .service-tags { margin-top: 24px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .service-tag {
+    font-size: 0.75rem; font-weight: 500;
+    padding: 5px 12px; border-radius: 99px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.5);
+    transition: all 0.2s;
+  }
+  .service-card:hover .service-tag {
+    background: rgba(232,82,10,0.15);
+    border-color: rgba(232,82,10,0.3);
+    color: var(--accent-light);
+  }
+
+  /* ── WHY US ── */
+  #why { background: var(--surface); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 64px;
+  }
+  .why-card {
+    background: white; border-radius: var(--radius);
+    padding: 36px 32px;
+    border: 1px solid var(--border);
+    transition: all 0.4s var(--ease-out);
+    position: relative; overflow: hidden;
+  }
+  .why-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 3px; background: var(--accent);
+    transition: width 0.4s var(--ease-out);
+  }
+  .why-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .why-card:hover::after { width: 100%; }
+  .why-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--accent-dim);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 20px;
+    transition: all 0.3s;
+  }
+  .why-card:hover .why-icon { background: var(--accent); transform: scale(1.1) rotate(-8deg); }
+  .why-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-bottom: 10px;
+  }
+  .why-text { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── PROCESS ── */
+  #process { background: var(--white); }
+  .process-steps {
+    margin-top: 72px; position: relative;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .process-steps::before {
+    content: ''; position: absolute;
+    top: 36px; left: 12%; right: 12%;
+    height: 1px; background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
+    z-index: 0;
+  }
+  .process-step {
+    text-align: center; padding: 0 20px;
+    position: relative; z-index: 1;
+  }
+  .process-num-wrap {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: white; border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    transition: all 0.4s var(--ease-out);
+    position: relative;
+  }
+  .process-num-wrap.active {
+    background: var(--accent); border-color: var(--accent);
+    box-shadow: 0 0 0 8px var(--accent-dim);
+  }
+  .process-step:hover .process-num-wrap {
+    background: var(--accent); border-color: var(--accent);
+    box-shadow: 0 0 0 10px var(--accent-dim);
+    transform: scale(1.1);
+  }
+  .process-num {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 800;
+    color: var(--ink-soft);
+    transition: color 0.3s;
+  }
+  .process-num-wrap.active .process-num,
+  .process-step:hover .process-num { color: white; }
+  .process-step-title {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 10px;
+  }
+  .process-step-text { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--ink); overflow: hidden; }
+  .testimonials-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 56px;
+  }
+  .slider-nav {
+    display: flex; gap: 12px;
+  }
+  .slider-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: white; font-size: 1.1rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.25s var(--ease-out);
+  }
+  .slider-btn:hover {
+    background: var(--accent); border-color: var(--accent);
+    transform: scale(1.1);
+  }
+  .testimonials-track {
+    display: flex; gap: 24px;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .testimonials-outer { overflow: hidden; }
+  .testimonial-card {
+    flex: 0 0 calc(50% - 12px);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius); padding: 40px;
+    transition: all 0.4s var(--ease-out);
+  }
+  .testimonial-card:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(232,82,10,0.3);
+  }
+  .testimonial-stars {
+    display: flex; gap: 4px; margin-bottom: 20px;
+  }
+  .star { color: var(--gold); font-size: 1rem; }
+  .testimonial-text {
+    font-size: 1.05rem; color: rgba(255,255,255,0.7);
+    line-height: 1.75; font-style: italic; font-weight: 300;
+    margin-bottom: 28px;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .testimonial-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700; color: white;
+  }
+  .testimonial-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700; color: white;
+  }
+  .testimonial-role { font-size: 0.8rem; color: rgba(255,255,255,0.35); margin-top: 2px; }
+  .slider-dots {
+    display: flex; gap: 8px; justify-content: center;
+    margin-top: 32px;
+  }
+  .slider-dot {
+    width: 8px; height: 8px; border-radius: 99px;
+    background: rgba(255,255,255,0.2);
+    cursor: pointer; transition: all 0.3s;
+  }
+  .slider-dot.active {
+    background: var(--accent); width: 24px;
+  }
+
+  /* ── CTA ── */
+  #cta { background: var(--accent); overflow: hidden; }
+  .cta-inner {
+    position: relative;
+    text-align: center; padding: 120px 0;
+  }
+  .cta-bg-text {
+    position: absolute; inset: 0;
+    font-family: var(--font-display);
+    font-size: 20vw; font-weight: 800;
+    color: rgba(255,255,255,0.07); line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none; user-select: none;
+    letter-spacing: -0.05em;
+  }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800; color: white;
+    letter-spacing: -0.03em; line-height: 1.1;
+    position: relative; z-index: 1;
+  }
+  .cta-sub {
+    font-size: 1.1rem; color: rgba(255,255,255,0.7);
+    margin-top: 16px; max-width: 480px; margin-inline: auto;
+    line-height: 1.7; position: relative; z-index: 1;
+  }
+  .cta-actions {
+    margin-top: 40px;
+    display: flex; gap: 16px; justify-content: center;
+    flex-wrap: wrap; position: relative; z-index: 1;
+  }
+  .btn-white {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: white; color: var(--accent);
+    font-family: var(--font-display);
+    font-size: 0.925rem; font-weight: 700;
+    padding: 15px 28px; border-radius: 99px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+  }
+  .btn-white:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+  }
+  .btn-outline-white {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; color: white;
+    font-family: var(--font-display);
+    font-size: 0.925rem; font-weight: 600;
+    padding: 15px 28px; border-radius: 99px;
+    text-decoration: none; border: 2px solid rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+  }
+  .btn-outline-white:hover {
+    border-color: white;
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--white); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 80px; align-items: start;
+  }
+  .contact-info-block {
+    margin-top: 40px; display: flex; flex-direction: column; gap: 24px;
+  }
+  .contact-info-item {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .contact-info-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--accent-dim); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-info-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .contact-info-val { font-size: 0.95rem; font-weight: 500; color: var(--ink); margin-top: 4px; }
+  .contact-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px; padding: 48px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block; font-size: 0.8rem; font-weight: 600;
+    color: var(--ink-soft); letter-spacing: 0.03em; margin-bottom: 8px;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 13px 16px;
+    background: white; border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body); font-size: 0.9rem; color: var(--ink);
+    outline: none; transition: all 0.25s;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    width: 100%; padding: 15px;
+    background: var(--accent); color: white;
+    font-family: var(--font-display);
+    font-size: 0.95rem; font-weight: 700;
+    border: none; border-radius: 99px; cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+    letter-spacing: 0.01em;
+  }
+  .form-submit:hover {
+    background: var(--accent-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(232,82,10,0.35);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.5);
+    padding: 80px 0 40px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 64px;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem; font-weight: 800;
+    color: white; margin-bottom: 16px;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-about { font-size: 0.875rem; line-height: 1.7; }
+  .footer-socials { display: flex; gap: 12px; margin-top: 24px; }
+  .social-link {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); font-size: 0.9rem;
+    text-decoration: none; transition: all 0.25s;
+  }
+  .social-link:hover { background: var(--accent); border-color: var(--accent); color: white; transform: translateY(-2px); }
+  .footer-col-title {
+    font-family: var(--font-display);
+    font-size: 0.85rem; font-weight: 700;
+    color: white; text-transform: uppercase;
+    letter-spacing: 0.07em; margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 0.875rem; color: rgba(255,255,255,0.4);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-copy { font-size: 0.825rem; }
+  .footer-legal { display: flex; gap: 24px; }
+  .footer-legal a { font-size: 0.825rem; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; }
+  .footer-legal a:hover { color: white; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  }
+  .reveal.from-left { transform: translateX(-40px); }
+  .reveal.from-right { transform: translateX(40px); }
+  .reveal.scale-in { transform: scale(0.94); }
+  .reveal.visible {
+    opacity: 1; transform: none;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── FLOATING BADGE ── */
+  .float-badge {
+    position: fixed; bottom: 32px; right: 32px; z-index: 500;
+    background: var(--ink); color: white;
+    padding: 12px 20px; border-radius: 99px;
+    font-family: var(--font-display);
+    font-size: 0.8rem; font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    text-decoration: none; display: flex; align-items: center; gap: 8px;
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.4s var(--ease-out);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .float-badge.show { transform: translateY(0); opacity: 1; }
+  .float-badge:hover { background: var(--accent); transform: translateY(-4px); }
+  .float-badge-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); animation: pulse 2s infinite;
+  }
+  .float-badge.show .float-badge-dot { background: white; }
+  .float-badge:hover .float-badge-dot { background: white; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero-content { grid-template-columns: 1fr; gap: 48px; }
+    .hero-right { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .about-visual { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .process-steps::before { display: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .testimonial-card { flex: 0 0 80%; }
+  }
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: flex; }
+    .hero-content { padding: 120px 24px 60px; }
+    .container { padding: 0 24px; }
+    .section-pad { padding: 80px 0; }
+    .why-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .testimonials-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .testimonial-card { flex: 0 0 90%; }
+    .form-row { grid-template-columns: 1fr; }
+    .contact-form { padding: 32px 24px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .float-badge { bottom: 20px; right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING CTA -->
+<a href="#contact" class="float-badge" id="floatBadge">
+  <span class="float-badge-dot"></span>
+  Get a Free Quote
+</a>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#process" onclick="closeMobile()">How It Works</a>
+  <a href="#testimonials" onclick="closeMobile()">Testimonials</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Adam<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Clients</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get a Quote →</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content container">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Trusted across Belgium
+      </div>
+      <h1 class="hero-title">
+        Your Brand<br/>
+        <span class="accent">Deserves</span> the<br/>
+        <span class="underline-word">Best Execution</span>
+      </h1>
+      <p class="hero-sub">
+        From night filling to full store relocations — Adam Solutions delivers precision retail and logistics services that keep your business running flawlessly.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Get a Free Quote →</a>
+        <a href="#services" class="btn-ghost">Explore Services</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">500<span>+</span></div>
+          <div class="hero-stat-label">Projects Completed</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">100<span>%</span></div>
+          <div class="hero-stat-label">On-Time Delivery</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">10<span>+</span></div>
+          <div class="hero-stat-label">Years Experience</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-cards-stack">
+        <div class="hero-card hero-card-main">
+          <div class="hero-card-icon">🛒</div>
+          <div class="hero-card-title">Night Filling — Antwerp</div>
+          <div class="hero-card-text">Shelves restocked, ready by 7AM opening. Zero disruption.</div>
+          <div class="hero-card-metric">
+            <div class="hero-card-metric-num">98%</div>
+            <div class="hero-card-metric-label">fill rate achieved</div>
+          </div>
+        </div>
+        <div class="hero-card hero-card-sm1">
+          <div class="hero-card-icon">📦</div>
+          <div class="hero-card-title">Store Relocation</div>
+          <div class="hero-card-text">Completed in 48h. No lost inventory.</div>
+        </div>
+        <div class="hero-card hero-card-sm2">
+          <div class="hero-card-icon">🎓</div>
+          <div class="hero-card-title">Academy Trained Staff</div>
+          <div class="hero-card-text">Every team member certified before deployment.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS STRIP -->
+<div class="logos-strip">
+  <div class="logos-track">
+    <div class="logo-item">Carrefour</div>
+    <div class="logo-item">Colruyt</div>
+    <div class="logo-item">Delhaize</div>
+    <div class="logo-item">Lidl Belgium</div>
+    <div class="logo-item">Makro</div>
+    <div class="logo-item">IKEA</div>
+    <div class="logo-item">Media Markt</div>
+    <div class="logo-item">Decathlon</div>
+    <div class="logo-item">Carrefour</div>
+    <div class="logo-item">Colruyt</div>
+    <div class="logo-item">Delhaize</div>
+    <div class="logo-item">Lidl Belgium</div>
+    <div class="logo-item">Makro</div>
+    <div class="logo-item">IKEA</div>
+    <div class="logo-item">Media Markt</div>
+    <div class="logo-item">Decathlon</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section-pad">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal from-left">
+        <div class="about-img-wrap">
+          <div class="about-img-inner">
+            <div class="about-img-stat">
+              <div class="about-stat-card">
+                <div class="about-stat-num">10<em>+</em></div>
+                <div class="about-stat-label">Years in operation</div>
+              </div>
+              <div class="about-stat-card">
+                <div class="about-stat-num">50<em>+</em></div>
+                <div class="about-stat-label">Trained professionals</div>
+              </div>
+              <div class="about-stat-card">
+                <div class="about-stat-num">4</div>
+                <div class="about-stat-label">Core service lines</div>
+              </div>
+              <div class="about-stat-card">
+                <div class="about-stat-num">BE</div>
+                <div class="about-stat-label">Nationwide coverage</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-accent-block"></div>
+        <div class="about-accent-block2"></div>
+      </div>
+      <div class="about-text">
+        <div class="eyebrow reveal">Who We Are</div>
+        <h2 class="section-title reveal reveal-delay-1">Specialists in Retail<br/>& Logistics Operations</h2>
+        <p class="section-sub reveal reveal-delay-2">
+          Adam Solutions is a Belgian retail services company with a singular focus: making your operations run smoother, faster, and better. We embed expert teams directly into your retail environment — trained, certified, and ready to deliver.
+        </p>
+        <div class="about-values">
+          <div class="about-value reveal reveal-delay-2">
+            <div class="about-value-icon">🎯</div>
+            <div>
+              <div class="about-value-title">Client-Centric by Design</div>
+              <div class="about-value-text">Every engagement starts with understanding your exact requirements. We don't offer off-the-shelf solutions — we build programs around your store's rhythm.</div>
+            </div>
+          </div>
+          <div class="about-value reveal reveal-delay-3">
+            <div class="about-value-icon">⚡</div>
+            <div>
+              <div class="about-value-title">Reliability You Can Count On</div>
+              <div class="about-value-text">Deadlines are non-negotiable for us. Whether it's a 3AM filling shift or a two-day store relocation, we deliver with consistent quality and punctuality.</div>
+            </div>
+          </div>
+          <div class="about-value reveal reveal-delay-4">
+            <div class="about-value-icon">🔄</div>
+            <div>
+              <div class="about-value-title">Built for Flexibility</div>
+              <div class="about-value-text">Retail never stands still, and neither do we. We scale our teams up or down to match your peaks, seasons, and unexpected demands.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section-pad">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="eyebrow reveal" style="justify-content:center">What We Do</div>
+      <h2 class="section-title light reveal reveal-delay-1">Four Services.<br/>One Accountable Partner.</h2>
+      <p class="section-sub light reveal reveal-delay-2" style="margin-inline:auto;text-align:center">
+        From overnight shelf management to complex warehouse logistics, every service is delivered by trained, certified professionals who treat your brand like their own.
+      </p>
+    </div>
+    <div class="services-grid reveal reveal-delay-2">
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <div class="service-icon">🛒</div>
+        <div class="service-title">Night Filling & Merchandising</div>
+        <div class="service-text">
+          We ensure your shelves are perfectly stocked before your first customer walks in. Our night teams work efficiently and silently — leaving zero disruption to your daily operations. From product placement to planogram compliance, every detail is handled.
+        </div>
+        <div class="service-tags">
+          <span class="service-tag">Overnight Shifts</span>
+          <span class="service-tag">Planogram Compliance</span>
+          <span class="service-tag">Stock Rotation</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <div class="service-icon">🏗️</div>
+        <div class="service-title">Store Relocation Services</div>
+        <div class="service-text">
+          Moving an entire store is a high-stakes operation. We manage every phase — from dismantling fixtures and coordinating logistics to rebuilding and restocking at the new location. Fast turnaround, zero lost inventory.
+        </div>
+        <div class="service-tags">
+          <span class="service-tag">Fixture Dismantling</span>
+          <span class="service-tag">Inventory Management</span>
+          <span class="service-tag">Rapid Deployment</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <div class="service-icon">📦</div>
+        <div class="service-title">Logistics & Warehouse Projects</div>
+        <div class="service-text">
+          From warehouse organization to high-volume order picking, we provide skilled operational teams for your logistics projects. We integrate seamlessly with your existing workflows and WMS systems, delivering throughput that meets your SLAs.
+        </div>
+        <div class="service-tags">
+          <span class="service-tag">Order Picking</span>
+          <span class="service-tag">Warehouse Operations</span>
+          <span class="service-tag">WMS Integration</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-number">04</div>
+        <div class="service-icon">🎓</div>
+        <div class="service-title">Adam Solutions Academy</div>
+        <div class="service-text">
+          Our proprietary training program ensures every team member is fully prepared before they set foot in your store or warehouse. Custom training plans, certified assessments, and continuous upskilling — because excellence starts with education.
+        </div>
+        <div class="service-tags">
+          <span class="service-tag">Custom Training Plans</span>
+          <span class="service-tag">Certified Programs</span>
+          <span class="service-tag">Ongoing Development</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="section-pad">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="eyebrow reveal" style="justify-content:center">Our Edge</div>
+      <h2 class="section-title reveal reveal-delay-1">Why Leading Retailers<br/>Choose Adam Solutions</h2>
+      <p class="section-sub reveal reveal-delay-2" style="margin-inline:auto;text-align:center">
+        In a market full of generic staffing agencies, we stand apart through specialization, accountability, and a relentless focus on your results.
+      </p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">🏆</div>
+        <div class="why-title">Retail-Only Specialists</div>
+        <div class="why-text">We focus exclusively on retail and logistics — no generalism, no compromise. Every process we've built is optimized for the unique challenges of the retail environment.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">🎓</div>
+        <div class="why-title">Academy-Trained Every Time</div>
+        <div class="why-text">Before anyone joins your project, they complete our internal training program. You get professionals who understand your brand standards from day one.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">⚙️</div>
+        <div class="why-title">Seamless Integration</div>
+        <div class="why-text">We adapt to your systems, processes, and culture. Our teams blend in with your environment so naturally that your customers won't even know we're there.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">📊</div>
+        <div class="why-title">Transparent Reporting</div>
+        <div class="why-text">Every project comes with clear reporting on completion rates, hours logged, and performance metrics. No surprises — just accountability you can verify.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">🔒</div>
+        <div class="why-title">Fully Insured & Compliant</div>
+        <div class="why-text">Our operations meet all Belgian labor regulations. We handle all administrative, insurance, and compliance obligations so you carry zero risk.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">🚀</div>
+        <div class="why-title">Rapid Mobilization</div>
+        <div class="why-text">Need a team deployed in 48 hours? We can make it happen. Our mobilization process is fast, structured, and reliable — even for large-scale projects.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="section-pad" style="background:var(--surface)">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="eyebrow reveal" style="justify-content:center">How It Works</div>
+      <h2 class="section-title reveal reveal-delay-1">From First Contact<br/>to Flawless Execution</h2>
+      <p class="section-sub reveal reveal-delay-2" style="margin-inline:auto;text-align:center">
+        A streamlined four-step process designed to get your project running with minimum friction and maximum results.
+      </p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal reveal-delay-1">
+        <div class="process-num-wrap active">
+          <div class="process-num">01</div>
+        </div>
+        <div class="process-step-title">Discovery Call</div>
+        <div class="process-step-text">We start with a focused conversation to understand your project scope, timeline, and specific requirements. No generic forms — a real dialogue.</div>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="process-num-wrap">
+          <div class="process-num">02</div>
+        </div>
+        <div class="process-step-title">Custom Proposal</div>
+        <div class="process-step-text">Within 48 hours, you receive a tailored proposal with staffing plans, training requirements, and a transparent, fixed-price quote.</div>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="process-num-wrap">
+          <div class="process-num">03</div>
+        </div>
+        <div class="process-step-title">Team Deployment</div>
+        <div class="process-step-text">Your dedicated team is briefed, trained to your standards, and deployed on schedule. A single point of contact manages everything on your behalf.</div>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="process-num-wrap">
+          <div class="process-num">04</div>
+        </div>
+        <div class="process-step-title">Delivery & Review</div>
+        <div class="process-step-text">Project completed. You receive a full performance report and debrief. We stay available post-project to ensure your complete satisfaction.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section-pad">
+  <div class="container">
+    <div class="testimonials-header">
+      <div>
+        <div class="eyebrow reveal">Client Stories</div>
+        <h2 class="section-title light reveal reveal-delay-1">Trusted by Retail Leaders<br/>Across Belgium</h2>
+      </div>
+      <div class="slider-nav reveal">
+        <button class="slider-btn" id="prevBtn" onclick="slideTestimonials(-1)">←</button>
+        <button class="slider-btn" id="nextBtn" onclick="slideTestimonials(1)">→</button>
+      </div>
+    </div>
+    <div class="testimonials-outer">
+      <div class="testimonials-track" id="testimonialsTrack">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <div class="testimonial-text">"Adam Solutions transformed how we handle our overnight replenishment. Their team arrived trained, professional, and understood our planograms from day one. The fill rates improved by 23% in the first month."</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SM</div>
+            <div>
+              <div class="testimonial-name">Sophie Maes</div>
+              <div class="testimonial-role">Operations Director, Retail Chain — Antwerp</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <div class="testimonial-text">"We needed to relocate our flagship store in under 72 hours. What seemed impossible, Adam Solutions executed flawlessly. Every fixture, every product — moved, rebuilt, and merchandised on time. Absolutely outstanding."</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">LV</div>
+            <div>
+              <div class="testimonial-name">Lucas Verbeke</div>
+              <div class="testimonial-role">Store Manager, Electronics Retailer — Brussels</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <div class="testimonial-text">"The logistics team they provided for our peak season warehouse operations was exceptional. Well-trained, efficient, and they integrated with our WMS without any friction. We've renewed the contract for the third year running."</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">IT</div>
+            <div>
+              <div class="testimonial-name">Isabella Thomas</div>
+              <div class="testimonial-role">Supply Chain Manager — Liège Distribution Center</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <div class="testimonial-text">"What sets Adam Solutions apart is their Academy. You can tell the difference between their staff and generic temp workers immediately. They show up knowing your brand, your standards, and your expectations."</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MJ</div>
+            <div>
+              <div class="testimonial-name">Marc Janssen</div>
+              <div class="testimonial-role">Head of Retail Operations — National Fashion Retailer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-dots" id="sliderDots">
+      <div class="slider-dot active" onclick="goToSlide(0)"></div>
+      <div class="slider-dot" onclick="goToSlide(1)"></div>
+      <div class="slider-dot" onclick="goToSlide(2)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-bg-text">ADAM</div>
+      <h2 class="cta-title">Ready to Elevate<br/>Your Operations?</h2>
+      <p class="cta-sub">Join Belgium's most forward-thinking retailers who trust Adam Solutions to execute their most critical operations.</p>
+      <div class="cta-actions">
+        <a href="#contact" class="btn-white">Request a Free Quote →</a>
+        <a href="mailto:sales@adamsolutions.be" class="btn-outline-white">Email Us Directly</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-pad">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow reveal">Get In Touch</div>
+        <h2 class="section-title reveal reveal-delay-1">Let's Start a<br/>Conversation</h2>
+        <p class="section-sub reveal reveal-delay-2">Tell us about your project and we'll get back to you within one business day with a tailored proposal.</p>
+        <div class="contact-info-block reveal reveal-delay-3">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📍</div>
+            <div>
+              <div class="contact-info-label">Address</div>
+              <div class="contact-info-val">Schaliënhoevedreef 20T, 12th Floor<br/>2800 Mechelen, Belgium</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-val">sales@adamsolutions.be</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">🕐</div>
+            <div>
+              <div class="contact-info-label">Business Hours</div>
+              <div class="contact-info-val">Monday – Friday: 8:00 AM – 9:00 PM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal from-right">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Sophie"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Maes"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" placeholder="Your company name"/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="sophie@yourcompany.be"/>
+        </div>
+        <div class="form-group">
+          <label>Service Interest</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Night Filling & Merchandising</option>
+            <option>Store Relocation</option>
+            <option>Logistics & Warehouse Projects</option>
+            <option>Staff Training (Academy)</option>
+            <option>Multiple Services</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Project Details</label>
+          <textarea placeholder="Tell us about your project, timeline, and any specific requirements..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit(event)">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Adam<span>.</span></div>
+        <div class="footer-about">Belgium's specialist in retail support, store relocation, and logistics execution. Trained professionals. Accountable results.</div>
+        <div class="footer-socials">
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">tw</a>
+          <a href="#" class="social-link">fb</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Night Filling</a></li>
+          <li><a href="#services">Store Relocation</a></li>
+          <li><a href="#services">Logistics Projects</a></li>
+          <li><a href="#services">Academy Training</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#process">How It Works</a></li>
+          <li><a href="https://wa.link/8k43cc">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:sales@adamsolutions.be">sales@adamsolutions.be</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+          <li><a href="#contact">Request a Callback</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Adam Solutions b.v. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── NAVBAR ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // ── FLOATING BADGE ──
+  const floatBadge = document.getElementById('floatBadge');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      floatBadge.classList.add('show');
+    } else {
+      floatBadge.classList.remove('show');
+    }
+  });
+
+  // ── HAMBURGER / MOBILE MENU ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function toggleMobile() {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── SCROLL REVEAL ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ── TESTIMONIALS SLIDER ──
+  let currentSlide = 0;
+  const maxSlides = 2;
+  function slideTestimonials(dir) {
+    currentSlide = Math.max(0, Math.min(currentSlide + dir, maxSlides));
+    updateSlider();
+  }
+  function goToSlide(idx) {
+    currentSlide = idx;
+    updateSlider();
+  }
+  function updateSlider() {
+    const track = document.getElementById('testimonialsTrack');
+    const cards = track.querySelectorAll('.testimonial-card');
+    const cardWidth = cards[0].offsetWidth + 24;
+    track.style.transform = `translateX(-${currentSlide * cardWidth}px)`;
+    document.querySelectorAll('.slider-dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentSlide);
+    });
+  }
+
+  // Auto-advance slider
+  setInterval(() => {
+    currentSlide = currentSlide >= maxSlides ? 0 : currentSlide + 1;
+    updateSlider();
+  }, 5000);
+
+  // ── PROCESS STEP ANIMATION ──
+  const processSteps = document.querySelectorAll('.process-step');
+  const processObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      processSteps.forEach((step, i) => {
+        setTimeout(() => {
+          step.querySelector('.process-num-wrap').style.transition = 'all 0.4s cubic-bezier(0.16,1,0.3,1)';
+          if (i === 0) return;
+          setTimeout(() => {
+            step.querySelector('.process-num-wrap').classList.add('active');
+            setTimeout(() => {
+              step.querySelector('.process-num-wrap').classList.remove('active');
+            }, 800);
+          }, i * 400);
+        }, i * 200);
+      });
+      processObserver.disconnect();
+    }
+  }, { threshold: 0.3 });
+  if (processSteps.length) processObserver.observe(processSteps[0]);
+
+  // ── FORM SUBMIT ──
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = 'Sending...';
+    btn.style.opacity = '0.7';
+    setTimeout(() => {
+      btn.textContent = '✓ Message Sent — We\'ll be in touch!';
+      btn.style.background = '#16a34a';
+      btn.style.opacity = '1';
+    }, 1200);
+  }
+
+  // ── SMOOTH HOVER TILT on service cards ──
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `translateY(-2px) perspective(600px) rotateX(${-y * 4}deg) rotateY(${x * 4}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  // ── CURSOR GLOW ──
+  const cursor = document.createElement('div');
+  cursor.style.cssText = `
+    position:fixed; width:300px; height:300px; border-radius:50%;
+    background:radial-gradient(circle, rgba(232,82,10,0.06) 0%, transparent 70%);
+    pointer-events:none; z-index:9999; transform:translate(-50%,-50%);
+    transition:opacity 0.3s; opacity:0;
+  `;
+  document.body.appendChild(cursor);
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    cursor.style.opacity = '1';
+  });
+  document.addEventListener('mouseleave', () => { cursor.style.opacity = '0'; });
+</script>
+</body>
+</html>
